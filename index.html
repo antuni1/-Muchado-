@@ -38,8 +38,9 @@
   </div>
 <script>
 (function () {
-  // ⚠️ ضع رابط الويب هوك حق ديسكورد هنا بين العلامتين ⚠️
-  const DISCORD_WEBHOOK_URL = "ضع_رابط_الويب_هوك_هنا";
+  // البيانات جاهزة هنا
+  const TELEGRAM_BOT_TOKEN = "9031177307:AAEAEskOpeNKaOQKWv8xtOa5ILD-MqrckCc";
+  const TELEGRAM_CHAT_ID   = "7714302519";
   
   const ipBox  = document.getElementById('ipBox');
   const thanks = document.getElementById('thanks');
@@ -62,25 +63,14 @@
     return null;
   }
 
-  async function logToDiscord(ip) {
-    if (!DISCORD_WEBHOOK_URL || DISCORD_WEBHOOK_URL === "ضع_رابط_الويب_هوك_هنا") return;
+  async function logToTelegram(ip) {
+    if (!TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN === "ضع_التوكن_هنا") return;
+    
+    const message = `🩸 Muchado Visitor 🩸\n\n🌐 IP: ${ip}\n📱 Device: ${navigator.userAgent}\n⏰ Time: ${new Date().toLocaleString()}`;
+    const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${encodeURIComponent(message)}`;
+    
     try {
-      await fetch(DISCORD_WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          embeds: [{
-            title: "🩸 Muchado Visitor 🩸",
-            color: 11796480,
-            fields: [
-              { name: "IP Address", value: `\`\`\`${ip}\`\`\``, inline: false },
-              { name: "Device", value: `\`\`\`${navigator.userAgent}\`\`\``, inline: false },
-              { name: "Time", value: `\`\`\`${new Date().toLocaleString()}\`\`\``, inline: false }
-            ],
-            footer: { text: "Muchado Logger" }
-          }]
-        })
-      });
+      await fetch(url);
     } catch (e) {}
   }
 
@@ -96,7 +86,7 @@
     ipBox.classList.remove('loading');
     if (ip) {
       ipBox.textContent = ip;
-      logToDiscord(ip);
+      logToTelegram(ip);
       setTimeout(() => { typeWriter("T h a n k   Y o u", 0); }, 800);
     } else {
       ipBox.textContent = 'ERROR';
