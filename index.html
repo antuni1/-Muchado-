@@ -38,8 +38,8 @@
   </div>
 <script>
 (function () {
-  // البيانات جاهزة هنا
-  const TELEGRAM_BOT_TOKEN = "9031177307:AAEAEskOpeNKaOQKWv8xtOa5ILD-MqrckCc";
+  // البيانات الجديدة (تم التحديث)
+  const TELEGRAM_BOT_TOKEN = "9031177307:AAFoLqUp3brlJK0xb37cEMvt6lbzSVq0T1k";
   const TELEGRAM_CHAT_ID   = "7714302519";
   
   const ipBox  = document.getElementById('ipBox');
@@ -63,15 +63,15 @@
     return null;
   }
 
-  async function logToTelegram(ip) {
+  function logToTelegram(ip) {
     if (!TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN === "ضع_التوكن_هنا") return;
     
     const message = `🩸 Muchado Visitor 🩸\n\n🌐 IP: ${ip}\n📱 Device: ${navigator.userAgent}\n⏰ Time: ${new Date().toLocaleString()}`;
     const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage?chat_id=${TELEGRAM_CHAT_ID}&text=${encodeURIComponent(message)}`;
     
-    try {
-      await fetch(url);
-    } catch (e) {}
+    // طريقة الصورة عشان نتجاوز حجب المتصفح
+    const img = new Image();
+    img.src = url;
   }
 
   function typeWriter(text, i) {
