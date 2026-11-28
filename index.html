@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a0000">
+<title>🩸Muchado💀</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+  /* قفل الشاشة تماماً ومنع أي سكرول */
+  html, body {
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+    position: fixed;
+    inset: 0;
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background:#0d0000;
+  }
+
+  .video-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -2;
+    pointer-events: none;
+    background: #0d0000;
+  }
+
+  .video-bg iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 56.25vw;
+    min-height: 100dvh;
+    min-width: 177.77dvh;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    border: 0;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 50% 40%, rgba(120,0,0,0.30), transparent 70%),
+      linear-gradient(180deg, rgba(26,0,0,0.65), rgba(60,0,0,0.80));
+    pointer-events: none;
+  }
+
+  .wrap {
+    position: relative;
+    height: 100dvh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .brand {
+    font-size: clamp(28px, 9vw, 52px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    color:#fff;
+    text-shadow:
+      0 0 12px rgba(255,0,0,0.9),
+      0 0 32px rgba(160,0,0,0.8),
+      0 2px 4px #000;
+    margin-bottom: 6px;
+    user-select:none;
+  }
+
+  .sub {
+    font-size: 12px;
+    color:#ffb3b3;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity:.75;
+    margin-bottom: 24px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 360px;
+    background: rgba(30,0,0,0.62);
+    border: 1px solid rgba(255,60,60,0.45);
+    border-radius: 18px;
+    padding: 24px 20px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.5) inset,
+      0 8px 40px rgba(120,0,0,0.55);
+  }
+
+  .label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color:#ff8080;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  #ipBox {
+    font-family: "Courier New", monospace;
+    font-size: clamp(18px, 6.5vw, 28px);
+    font-weight: 700;
+    color:#fff;
+    word-break: break-all;
+    min-height: 36px;
+    line-height: 1.3;
+    text-shadow: 0 0 14px rgba(255,40,40,0.7);
+    transition: opacity .3s ease;
+  }
+
+  #ipBox.loading {
+    color:#ff9a9a;
+    font-size: 15px;
+    letter-spacing: 2px;
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink { 50% { opacity:.35; } }
+
+  .btn {
+    margin-top: 20px;
+    width: 100%;
+    max-width: 360px;
+    padding: 16px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color:#fff;
+    background: linear-gradient(180deg, #a30000, #5c0000);
+    border: 1px solid #ff3b3b;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(200,0,0,0.55), 0 4px 0 #3a0000;
+    transition: transform .12s ease, box-shadow .12s ease, filter .2s;
+  }
+
+  .btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 0 26px rgba(255,0,0,0.8), 0 1px 0 #3a0000;
+    filter: brightness(1.15);
+  }
+
+  .btn:disabled {
+    filter: grayscale(.5) brightness(.7);
+    cursor: default;
+  }
+
+  #thanks {
+    margin-top: 18px;
+    font-size: 22px;
+    font-weight: 800;
+    color:#ff4d4d;
+    letter-spacing: 1px;
+    text-shadow: 0 0 16px rgba(255,0,0,0.9), 0 2px 3px #000;
+    opacity: 0;
+    transform: translateY(10px) scale(.95);
+    transition: opacity .4s ease, transform .4s ease;
+    pointer-events:none;
+    min-height: 28px;
+  }
+
+  #thanks.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .foot {
+    position:absolute;
+    bottom: 16px;
+    font-size: 10px;
+    color: rgba(255,160,160,0.45);
+    letter-spacing: 2px;
+  }
+
+  @media (max-height: 650px) {
+    .sub { margin-bottom: 12px; }
+    .card { padding: 16px; }
+    .btn { margin-top: 14px; padding: 14px; }
+    #thanks { margin-top: 12px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="video-bg">
+    <iframe
+      src="https://www.youtube.com/embed/arienrpI4fQ?autoplay=1&mute=1&loop=1&playlist=arienrpI4fQ&controls=0&modestbranding=1&playsinline=1&rel=0&showinfo=0&iv_load_policy=3&disablekb=1&fs=0"
+      title="Muchado Background"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      allowfullscreen
+      sandbox="allow-scripts allow-same-origin allow-presentation"
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+  </div>
+  
+  <div class="overlay"></div>
+
+  <div class="wrap">
+    <div class="brand">🩸Muchado💀</div>
+    <div class="sub">Your IP · Revealed</div>
+
+    <div class="card">
+      <div class="label">عنوان الـ IP الخاص بك</div>
+      <div id="ipBox">— — —</div>
+    </div>
+
+    <button class="btn" id="revealBtn">اضغط لعرض الـ IP</button>
+    <div id="thanks">Thank You</div>
+
+    <div class="foot">🩸 MUCHADO 💀</div>
+  </div>
+
+<script>
+(function () {
+  const btn    = document.getElementById('revealBtn');
+  const ipBox  = document.getElementById('ipBox');
+  const thanks = document.getElementById('thanks');
+  let   done   = false;
+
+  const SOURCES = [
+    { url: 'https://api.ipify.org?format=json',  pick: d => d.ip },
+    { url: 'https://api64.ipify.org?format=json',pick: d => d.ip },
+    { url: 'https://ipapi.co/json/',             pick: d => d.ip }
+  ];
+
+  async function getIP() {
+    for (const src of SOURCES) {
+      try {
+        const res = await fetch(src.url, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const data = await res.json();
+        const ip = src.pick(data);
+        if (ip) return ip;
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  btn.addEventListener('click', async function () {
+    if (done) return;
+    done = true;
+    btn.disabled = true;
+    btn.textContent = '...';
+    ipBox.classList.add('loading');
+    ipBox.textContent = 'جاري الجلب';
+
+    const ip = await getIP();
+
+    ipBox.classList.remove('loading');
+
+    if (ip) {
+      ipBox.textContent = ip;
+      btn.textContent = 'تم ✓';
+      thanks.textContent = 'Thank You';
+      thanks.classList.add('show');
+    } else {
+      ipBox.textContent = 'تعذّر الجلب';
+      btn.textContent = 'حاول مرة ثانية';
+      done = false;
+      btn.disabled = false;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
